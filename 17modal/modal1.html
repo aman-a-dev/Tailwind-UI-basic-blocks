@@ -1,0 +1,148 @@
+<script src="/tailwind.js" type="text/javascript" charset="utf-8"></script>
+<link rel="stylesheet" href="/fontawesome/css/all.min.css" type="text/css" media="all" />
+
+<div class="flex flex-wrap gap-2 mb-6">
+  <button onclick="toggleModal('modal1')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Open Modal 1</button>
+  <button onclick="toggleModal('modal2')" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Open Modal 2</button>
+  <button onclick="toggleModal('modal3')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Open Modal 3</button>
+  <button onclick="toggleModal('modal4')" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Open Modal 4</button>
+  <button onclick="toggleModal('modal5')" class="px-4 py-2 bg-pink-600 text-white rounded hover:bg-pink-700">Open Modal 5</button>
+  <button onclick="toggleModal('modal6')" class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">Open Modal 6</button>
+  <button onclick="toggleModal('modal7')" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Open Modal 7</button>
+  <button onclick="toggleModal('modal8')" class="px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700">Open Modal 8</button>
+  <button onclick="toggleModal('modal9')" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">Open Modal 9</button>
+  <button onclick="toggleModal('modal10')" class="px-4 py-2 bg-blue-400 text-white rounded hover:bg-blue-500">Open Modal 10</button>
+</div>
+<!-- 1. Basic Centered Modal -->
+<div id="modal1" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg w-11/12 max-w-md p-6 relative">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal1')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Modal 1</h2>
+    <p class="text-gray-700 dark:text-gray-300">This is a simple centered modal.</p>
+  </div>
+</div>
+
+<!-- 2. Slide From Bottom Modal -->
+<div id="modal2" class="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-t-lg shadow-lg w-full max-w-md p-6 transform translate-y-full transition-transform duration-300">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal2')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 2</h2>
+    <p class="text-gray-700 dark:text-gray-300">This modal slides from bottom.</p>
+  </div>
+</div>
+
+<!-- 3. Top Slide Modal -->
+<div id="modal3" class="fixed inset-0 bg-black bg-opacity-50 flex items-start justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-b-lg shadow-lg w-11/12 max-w-md p-6 transform -translate-y-full transition-transform duration-300">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal3')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 3</h2>
+    <p class="text-gray-700 dark:text-gray-300">This modal slides from top.</p>
+  </div>
+</div>
+
+<!-- 4. Left Slide Modal -->
+<div id="modal4" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-start opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-r-lg shadow-lg w-80 h-full transform -translate-x-full transition-transform duration-300 p-6 relative">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal4')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 4</h2>
+    <p class="text-gray-700 dark:text-gray-300">Slides in from left.</p>
+  </div>
+</div>
+
+<!-- 5. Right Slide Modal -->
+<div id="modal5" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-end opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-l-lg shadow-lg w-80 h-full transform translate-x-full transition-transform duration-300 p-6 relative">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal5')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 5</h2>
+    <p class="text-gray-700 dark:text-gray-300">Slides in from right.</p>
+  </div>
+</div>
+
+<!-- 6. Fade In Modal -->
+<div id="modal6" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg w-11/12 max-w-md p-6 scale-95 transform transition-transform duration-300">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal6')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 6</h2>
+    <p class="text-gray-700 dark:text-gray-300">Smooth fade in modal.</p>
+  </div>
+</div>
+
+<!-- 7. Full Screen Modal -->
+<div id="modal7" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 w-full h-full p-6 relative overflow-auto">
+    <button class="absolute top-4 right-4 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal7')">
+      <i class="fas fa-times text-2xl"></i>
+    </button>
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Modal 7</h2>
+    <p class="text-gray-700 dark:text-gray-300">Full screen modal for immersive content.</p>
+  </div>
+</div>
+
+<!-- 8. Card Style Modal -->
+<div id="modal8" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-96 p-6 relative transform scale-90 transition-transform duration-300">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal8')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 8</h2>
+    <p class="text-gray-700 dark:text-gray-300">Card style modal with rounded corners and shadow.</p>
+  </div>
+</div>
+
+<!-- 9. Modal with Footer Actions -->
+<div id="modal9" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg w-11/12 max-w-md p-6 relative">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal9')">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Modal 9</h2>
+    <p class="text-gray-700 dark:text-gray-300 mb-4">This modal has action buttons in the footer.</p>
+    <div class="flex justify-end space-x-2">
+      <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300 dark:hover:bg-gray-600" onclick="toggleModal('modal9')">Cancel</button>
+      <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- 10. Small Tooltip Style Modal -->
+<div id="modal10" class="fixed inset-0 bg-black bg-opacity-0 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
+  <div class="bg-white dark:bg-gray-900 rounded-lg shadow-md w-80 p-4 relative transform scale-90 transition-transform duration-300">
+    <button class="absolute top-2 right-2 text-gray-600 dark:text-gray-300" aria-label="Close" onclick="toggleModal('modal10')">
+      <i class="fas fa-times"></i>
+    </button>
+    <p class="text-gray-700 dark:text-gray-300">Small tooltip style modal with fade/scale effect.</p>
+  </div>
+</div>
+
+<script>
+  function toggleModal(id) {
+    const modal = document.getElementById(id);
+    const isOpen = modal.classList.contains("opacity-100");
+    
+    if (!isOpen) {
+      modal.classList.remove("opacity-0","pointer-events-none");
+      modal.classList.add("opacity-100","pointer-events-auto");
+      // for slide modals
+      const content = modal.children[0];
+      content.classList.remove("translate-y-full","-translate-y-full","translate-x-full","-translate-x-full","scale-90");
+      content.classList.add("scale-100");
+    } else {
+      modal.classList.add("opacity-0","pointer-events-none");
+      modal.classList.remove("opacity-100","pointer-events-auto");
+      const content = modal.children[0];
+      content.classList.add("scale-90");
+    }
+  }
+</script>

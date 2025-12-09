@@ -1,0 +1,61 @@
+<script src="/tailwind.js" type="text/javascript" charset="utf-8"></script>
+<link rel="stylesheet" href="/fontawesome/css/all.min.css" type="text/css" media="all" />
+
+<div class="max-w-4xl mx-auto p-4">
+  <div id="slider" class="overflow-hidden relative">
+    <div id="slides" class="flex transition-transform duration-500 ease-in-out">
+      <!-- Each testimonial -->
+      <div class="min-w-full p-6 bg-white rounded-lg shadow-md">
+        <p class="text-gray-700 italic mb-4">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia inventore laudantium iusto soluta ducimus quaerat temporibus, ratione cumque nostrum, a numquam blanditiis laboriosam. Sint quas perspiciatis corrupti corporis soluta. Ducimus!"</p>
+        <div class="flex items-center gap-5">
+          <img src="/img1.png" class="rounded-full w-10 h-10" />
+          <div class="font-bold text-indigo-600">John Doe</div>
+        </div>
+      </div>
+      <div class="min-w-full p-6 bg-white rounded-lg shadow-md">
+        <p class="text-gray-700 italic mb-4">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad error animi accusantium, vel quae rem fugiat! Nobis minus voluptates, voluptate maxime est ea, ut quibusdam mollitia, quam explicabo nesciunt culpa."</p>
+        <div>
+          
+        </div>
+        <div class="flex items-center gap-5 mt-auto">
+          <img src="/img2.jpg" class="rounded-full w-10 h-10" />
+          <div class="font-bold text-indigo-600">John Doe</div>
+        </div>
+      </div>
+      <div class="min-w-full p-6 bg-white rounded-lg shadow-md">
+        <p class="text-gray-700 italic mb-4">"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis dolorem, sapiente magni, rerum, quaerat libero deleniti dignissimos, esse unde beatae sit. Facilis quo iste modi nesciunt aliquam sed alias excepturi!"</p>
+              <div class="flex items-center gap-5">
+          <img src="/img3.jpg" class="rounded-full w-10 h-10" />
+          <div class="font-bold text-indigo-600">John Doe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Controls -->
+  <div class="flex justify-center space-x-4 mt-4">
+    <button id="prev" class="px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600">Prev</button>
+    <button id="next" class="px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600">Next</button>
+  </div>
+</div>
+
+
+<script>
+  const slides = document.getElementById('slides');
+  const totalSlides = slides.children.length;
+  let index = 0;
+  
+  document.getElementById('next').addEventListener('click', () => {
+    index = (index + 1) % totalSlides;
+    updateSlidePosition();
+  });
+  
+  document.getElementById('prev').addEventListener('click', () => {
+    index = (index - 1 + totalSlides) % totalSlides;
+    updateSlidePosition();
+  });
+  
+  function updateSlidePosition() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }
+</script>

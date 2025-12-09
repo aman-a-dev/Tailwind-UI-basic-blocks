@@ -1,0 +1,117 @@
+<script src="/tailwind.js" type="text/javascript" charset="utf-8"></script>
+<link rel="stylesheet" href="/fontawesome/css/all.min.css" type="text/css" media="all" />
+
+<!-- 1. Basic On/Off Switch -->
+<button id="toggle1" aria-pressed="false" class="w-14 h-8 flex items-center bg-gray-300 rounded-full p-1 transition">
+  <div class="bg-white w-6 h-6 rounded-full shadow-md transform transition"></div>
+</button>
+
+<!-- 2. With FontAwesome Check/X -->
+<button id="toggle2" aria-pressed="false" class="w-16 h-8 flex items-center justify-between bg-gray-300 rounded-full px-2 transition">
+  <i class="fas fa-times text-red-500"></i>
+  <i class="fas fa-check text-green-500 hidden"></i>
+</button>
+
+<!-- 3. Icon Swap (Sun/Moon) -->
+<button id="toggle3" aria-pressed="false" class="w-14 h-8 flex items-center justify-center bg-gray-200 rounded-full transition">
+  <i class="fas fa-sun text-yellow-500"></i>
+</button>
+
+<!-- 4. Rounded Glow -->
+<button id="toggle4" aria-pressed="false" class="w-14 h-8 flex items-center bg-gray-400 rounded-full p-1 transition">
+  <div class="w-6 h-6 rounded-full bg-white shadow-lg transition"></div>
+</button>
+
+<!-- 5. Label Toggle -->
+<button id="toggle5" aria-pressed="false" class="px-4 py-2 bg-gray-200 rounded-full flex items-center space-x-2 transition">
+  <span class="text-sm font-medium">Off</span>
+</button>
+
+<!-- 6. Minimal Dot -->
+<button id="toggle6" aria-pressed="false" class="w-12 h-6 bg-gray-300 rounded-full flex items-center p-1 transition">
+  <div class="w-4 h-4 bg-white rounded-full shadow transition"></div>
+</button>
+
+<!-- 7. Gradient Toggle -->
+<button id="toggle7" aria-pressed="false" class="w-14 h-8 flex items-center bg-gradient-to-r from-gray-400 to-gray-600 rounded-full p-1 transition">
+  <div class="bg-white w-6 h-6 rounded-full shadow-md transform transition"></div>
+</button>
+
+<!-- 8. Square Toggle -->
+<button id="toggle8" aria-pressed="false" class="w-12 h-6 bg-gray-300 rounded-md flex items-center p-1 transition">
+  <div class="w-4 h-4 bg-white rounded-md shadow transition"></div>
+</button>
+
+<!-- 9. Emoji Toggle -->
+<button id="toggle9" aria-pressed="false" class="px-3 py-1 bg-gray-200 rounded-full flex items-center space-x-1 transition">
+  <span>🌙</span>
+</button>
+
+<!-- 10. Text Switch -->
+<button id="toggle10" aria-pressed="false" class="px-4 py-2 rounded-lg bg-gray-300 text-gray-800 font-semibold transition">
+  OFF
+</button>
+
+<script>
+  // Toggle logic
+  function setupToggle(id, onAction, offAction) {
+    const btn = document.getElementById(id);
+    btn.addEventListener("click", () => {
+      const pressed = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", !pressed);
+      
+      // Run different animations
+      if (!pressed) {
+        btn.classList.add("bg-blue-500");
+        onAction && onAction(btn);
+      } else {
+        btn.classList.remove("bg-blue-500");
+        offAction && offAction(btn);
+      }
+    });
+  }
+  
+  // 1. Basic Switch
+  setupToggle("toggle1", (btn) => btn.firstElementChild.classList.add("translate-x-6"),
+    (btn) => btn.firstElementChild.classList.remove("translate-x-6"));
+  
+  // 2. Check/X
+  setupToggle("toggle2", (btn) => { btn.children[0].classList.add("hidden");
+      btn.children[1].classList.remove("hidden"); },
+    (btn) => { btn.children[0].classList.remove("hidden");
+      btn.children[1].classList.add("hidden"); });
+  
+  // 3. Sun/Moon
+  setupToggle("toggle3", (btn) => btn.innerHTML = '<i class="fas fa-moon text-indigo-500"></i>',
+    (btn) => btn.innerHTML = '<i class="fas fa-sun text-yellow-500"></i>');
+  
+  // 4. Glow
+  setupToggle("toggle4", (btn) => btn.firstElementChild.classList.add("translate-x-6", "bg-green-400"),
+    (btn) => btn.firstElementChild.classList.remove("translate-x-6", "bg-green-400"));
+  
+  // 5. Label
+  setupToggle("toggle5", (btn) => btn.firstElementChild.innerText = "On",
+    (btn) => btn.firstElementChild.innerText = "Off");
+  
+  // 6. Dot
+  setupToggle("toggle6", (btn) => btn.firstElementChild.classList.add("translate-x-6", "bg-green-400"),
+    (btn) => btn.firstElementChild.classList.remove("translate-x-6", "bg-green-400"));
+  
+  // 7. Gradient
+  setupToggle("toggle7", (btn) => btn.firstElementChild.classList.add("translate-x-6", "bg-yellow-300"),
+    (btn) => btn.firstElementChild.classList.remove("translate-x-6", "bg-yellow-300"));
+  
+  // 8. Square
+  setupToggle("toggle8", (btn) => btn.firstElementChild.classList.add("translate-x-6", "bg-indigo-400"),
+    (btn) => btn.firstElementChild.classList.remove("translate-x-6", "bg-indigo-400"));
+  
+  // 9. Emoji
+  setupToggle("toggle9", (btn) => btn.firstElementChild.innerText = "☀️",
+    (btn) => btn.firstElementChild.innerText = "🌙");
+  
+  // 10. Text
+  setupToggle("toggle10", (btn) => { btn.textContent = "ON";
+      btn.classList.add("bg-green-400", "text-white"); },
+    (btn) => { btn.textContent = "OFF";
+      btn.classList.remove("bg-green-400", "text-white"); });
+</script>

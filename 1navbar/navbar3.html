@@ -1,0 +1,51 @@
+<script src="/tailwind.js"></script>
+<link rel="stylesheet" href="/fontawesome/css/all.min.css">
+
+
+<nav class="bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="#" class="text-2xl font-bold text-gray-900 dark:text-white">
+          <i class="fas fa-code text-blue-600"></i> MyBrand
+        </a>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-6 items-center" role="menubar" aria-label="Main navigation">
+        <a href="#" class="text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Home</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">About</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Services</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Contact</a>
+      </div>
+      
+      <!-- Mobile menu button -->
+      <div class="flex items-center md:hidden">
+        <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" class="text-gray-700 dark:text-gray-200 focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2" role="menu" aria-label="Mobile navigation">
+    <a href="#" class="block text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Home</a>
+    <a href="#" class="block text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">About</a>
+    <a href="#" class="block text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Services</a>
+    <a href="#" class="block text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400" role="menuitem">Contact</a>
+  </div>
+</nav>
+
+<script>
+  // Toggle mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  menuBtn.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', !expanded);
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
